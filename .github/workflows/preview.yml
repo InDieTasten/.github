@@ -83,7 +83,7 @@ jobs:
 
       - name: Deployment and comment
         if: env.SAME_REPO == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request.number;
@@ -121,7 +121,7 @@ jobs:
           curl -fsS --retry 3 -X DELETE -H "Authorization: Bearer $tok" "https://preview.indietasten.net/envs/$NAME"
 
       - name: Deactivate deployments and comment
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request.number;
